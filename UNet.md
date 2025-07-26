@@ -93,8 +93,34 @@ nn.ConvTranspose2d(in_channels=1,
 ```
 
 <img width="1648" height="896" alt="image" src="https://github.com/user-attachments/assets/291ce03c-2da8-4775-b504-7e5af1340a67" />
+---
+When we say a transposed convolution is “applied backwards,” the easiest way to see it is to write a regular 1D convolution as a matrix‑multiply, then notice that up‑sampling with learned weights is exactly multiplying by the transpose of that matrix.
 
+<img width="1452" height="970" alt="image" src="https://github.com/user-attachments/assets/7386f3d6-4cbd-4aee-a16a-b4c0a917c9cd" />
 
+<img width="1626" height="724" alt="image" src="https://github.com/user-attachments/assets/990af701-7373-49ca-8bad-12bf45c8f99e" />
+
+<img width="1610" height="1062" alt="image" src="https://github.com/user-attachments/assets/045ff961-7d75-4c39-a7f5-06260219499c" />
+
+4. Quick NumPy check
+If you’d like to tinker in Python, here’s a short NumPy snippet you can paste into an interactive session to see both the forward‑conv matrix and its transpose doing the up‑sample:
+
+```python
+import numpy as np
+
+# 1D example
+x = np.array([1,2,3])
+k = np.array([1,2])
+# build forward-conv matrix C (stride=1)
+C = np.array([[1,2,0],
+              [0,1,2]])
+y = C.dot(x)     # [5,8]
+y_up = C.T.dot(y)  # [5,18,16]
+
+print("Forward output:", y)
+print("Transposed‑conv output:", y_up)
+
+```
 ---
 
 # Bilinear Interpolation
