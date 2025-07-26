@@ -38,3 +38,33 @@ Use a function like cross-entropy or Dice loss to measure prediction error.
 Adjust weights using optimizer like Adam.
 
 Train on a dataset with input and target masks.
+
+# U-Net
+Here’s a high‑level walkthrough of U‑Net’s “U‑shaped” encoder–decoder architecture, followed by a few simple Python snippets you can run interactively to inspect exactly what’s in each layer of your UNet instance.
+
+1. U‑Net architecture overview
+Contracting path (encoder)
+
+A sequence of down‑sampling steps, each of which halves the spatial dimensions (with a 2×2 max‑pool) and doubles the number of feature channels.
+
+At each level you do two 3×3 convolutions (with padding=1), each followed by batch‑norm and ReLU → this is the DoubleConv block.
+
+Bottleneck
+
+At the bottom of the “U”, you have the deepest feature map (smallest H×W, largest channel count).
+
+This acts as the bridge between encoder and decoder.
+
+Expansive path (decoder)
+
+Each up‑step begins with either a learnable transposed‑conv or bilinear upsample (×2).
+
+You then concatenate the corresponding feature map from the contracting path (the skip‑connection!), so the network can combine coarse, high‑level features with fine, low‑level details.
+
+A DoubleConv follows the concatenation to mix them and reduce the channel count again.
+
+Final 1×1 conv
+
+Maps from the last feature map’s channels down to the number of output classes (e.g. 1 for a binary mask).
+
+Visually it looks like:
