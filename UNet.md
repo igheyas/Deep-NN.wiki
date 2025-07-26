@@ -77,5 +77,116 @@ Visually it looks like:
 ```
 – where each bracket [C] denotes the number of feature channels at that stage, and arrows represent down/up sampling.
 
-## 2. Inspecting your model in Python
-Assuming you have your model = UNet(n_channels=3, n_classes=1) already defined and instantiated, here are a few quick ways to see “what’s inside”:
+# Bilinear Interpolation
+So in bilinear interpolation, we estimate a point using its 4 closest neighbors. It’s called “bi” because it does this in 2 directions: first in x (horizontal), then in y (vertical).
+
+Let’s start with a tiny 2×2 image:
+
+```text
+Original Image (2×2):
+[ [1, 2],
+  [3, 4] ]
+
+```
+We’ll upsample it to 3×3 using bilinear interpolation.
+
+## Step 1: Label positions
+We imagine this 2×2 image sits on a grid:
+
+```bash
+(0,0) = 1     (1,0) = 2  
+(0,1) = 3     (1,1) = 4
+
+```
+We're creating a new 3×3 image, so we need to compute pixel values at new spots.
+
+Let’s pick a new pixel — say at (0.5, 0.5) (center of the 3×3).
+We now want to interpolate its value using the 4 known corner points.
+
+Can you find out:
+
+- What are the 4 surrounding values?
+
+- What is the horizontal interpolation between 1 and 2 at y = 0.5?
+
+- What is the horizontal interpolation between 3 and 4 at y = 0.5?
+
+Just one tiny twist: when we do bilinear interpolation, we don’t just average the row and column separately — instead, we do:
+
+✅ Step-by-step formula:
+Let’s call the 4 corner values:
+
+```bash
+Q11 = value at (0,0) = 1  
+Q21 = value at (1,0) = 2  
+Q12 = value at (0,1) = 3  
+Q22 = value at (1,1) = 4  
+
+```
+We want to estimate the value at point (x=0.5, y=0.5).
+
+Step 1: Interpolate in x-direction (left to right)
+At y=0, between Q11 and Q21:
+
+```bash
+R1 = (1 − 0.5) × 1 + 0.5 × 2 = 0.5 × 1 + 0.5 × 2 = 1.5
+
+```
+At y=1, between Q12 and Q22:
+
+```bash
+R2 = (1 − 0.5) × 3 + 0.5 × 4 = 0.5 × 3 + 0.5 × 4 = 3.5
+
+```
+Step 2: Interpolate in y-direction (top to bottom)
+
+Now interpolate between R1 and R2:
+
+```bash
+P = (1 − 0.5) × R1 + 0.5 × R2 = 0.5 × 1.5 + 0.5 × 3.5 = 2.5
+
+```
+✅ So value at (0.5, 0.5) is 2.5
+
+
+ Let’s slow down and break this carefully. 🐢💡
+
+We’re interpolating between two values:
+
+Q11 = 1 at x=0
+
+Q21 = 2 at x=1
+
+Now we want the value at x=0.5 — halfway between them.
+
+Why multiply like this?
+This is called a weighted average.
+
+We give:
+
+More weight to the closer point
+
+Less weight to the farther point
+
+At x = 0.5:
+
+Distance to Q11 (x=0) = 1 − 0.5 = 0.5
+
+Distance to Q21 (x=1) = 0.5 − 0 = 0.5
+
+Since both are equal, we do:
+
+```bash
+0.5 × Q11 + 0.5 × Q21 = 0.5 × 1 + 0.5 × 2 = 1.5
+
+```
+
+✅ If we were at x = 0.25, then:
+
+- Closer to Q11, so we’d do:
+
+```bash
+0.75 × Q11 + 0.25 × Q21 = 0.75 × 1 + 0.25 × 2 = 1.25
+
+```
+So we always multiply each corner by how close we are to it!
