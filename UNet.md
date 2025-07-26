@@ -2,7 +2,7 @@ U-Net is a popular model for image segmentation. Let’s break it down into step
 
 Here are the steps we’ll follow:
 
-🔄 1. Input and Preprocessing
+# 🔄 1. Input and Preprocessing
 Understand the shape and content of the input image (e.g., 572×572 pixels).
 
 Normalize or rescale pixel values.
@@ -76,3 +76,6 @@ Visually it looks like:
 
 ```
 – where each bracket [C] denotes the number of feature channels at that stage, and arrows represent down/up sampling.
+
+## 2. Inspecting your model in Python
+Assuming you have your model = UNet(n_channels=3, n_classes=1) already defined and instantiated, here are a few quick ways to see “what’s inside”:
