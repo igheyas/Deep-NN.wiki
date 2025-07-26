@@ -77,6 +77,26 @@ Visually it looks like:
 ```
 – where each bracket [C] denotes the number of feature channels at that stage, and arrows represent down/up sampling.
 
+---
+In U‑Net’s decoder (“up‑step”) you have two common ways to double the spatial size of your feature maps:
+
+## 1. Transposed convolution (“deconvolution”)
+A ConvTranspose2d layer learns a set of small filters that—when “applied backwards”—both up‑sample and convolve your input. Concretely, for
+
+```python
+nn.ConvTranspose2d(in_channels=1,
+                   out_channels=1,
+                   kernel_size=2,
+                   stride=2,
+                   padding=0)
+
+```
+
+<img width="1648" height="896" alt="image" src="https://github.com/user-attachments/assets/291ce03c-2da8-4775-b504-7e5af1340a67" />
+
+
+---
+
 # Bilinear Interpolation
 So in bilinear interpolation, we estimate a point using its 4 closest neighbors. It’s called “bi” because it does this in 2 directions: first in x (horizontal), then in y (vertical).
 
