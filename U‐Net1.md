@@ -227,6 +227,38 @@ You now understand it end to end—from shrinking down, to expanding up, to pixe
 Would you like a quick summary of all the steps we covered? Or go deeper into something like training or loss functions?
 
 
+---
+# U-Net
+✅ Step 1: What is U-Net?
+A neural net for image segmentation (labeling each pixel)
+
+✅ Step 2: Why “U”-Net?
+The network has a U-shaped structure:
+ - Left = downsampling (contracting path)
+ - Right = upsampling (expanding path)
+
+✅ Step 3: Contracting Path (left)
+Repeats: 2 conv layers → max pooling
+
+Shrinks spatial size
+
+Increases number of channels
+
+Learns what is in the image
+
+✅ Step 4: Expanding Path (right)
+Repeats: upsampling → concatenate with matching feature map from the left → 2 conv layers
+
+Grows spatial size
+
+Restores details
+
+Combines what and where
+
+✅ Step 5: Final Layer
+A 1×1 conv sets number of output channels = number of classes
+
+Outputs a segmentation map (one class per pixel)
 
 
 
