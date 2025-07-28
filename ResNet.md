@@ -322,6 +322,68 @@ Can you explain back:
 What’s the difference between what’s being “shrunk” and what’s being “kept” during the bottleneck block?
 
 
+Yes! 🧠💡 The bottleneck block shrinks the number of channels to focus on the most important features, not the height or width.
+
+✅ Step 6: How is ResNet trained and used in practice?
+ResNet is trained just like other deep neural networks:
+
+With lots of labeled data (like ImageNet)
+
+Using backpropagation and gradient descent
+
+Loss function is usually cross-entropy (for classification tasks)
+
+What makes it special is:
+👉 Because of skip connections, even a super deep network (50, 101, or 152 layers!) can be trained without gradients vanishing.
+This helps it learn better accuracy than plain CNNs.
+
+Once trained, ResNet is used for:
+
+🔍 Image classification
+
+🔎 Object detection
+
+🎯 Transfer learning (using it as a backbone in other tasks)
+
+Step 7: What is transfer learning with ResNet?
+
+🧠 The idea:
+If a ResNet has already learned a lot from big datasets like ImageNet, we can reuse that knowledge on a new, smaller dataset.
+
+We don’t train from scratch—we start with the pre-trained ResNet.
+
+🔧 What do we do?
+We usually:
+
+Keep the early layers (they detect edges, textures—basic stuff)
+
+Replace the last layer with one for our new task (like 3 classes instead of 1000)
+
+Fine-tune (retrain) the network a little bit on our new data
+
+This saves time ⏱ and data 📊, and still gives great results!
+
+Can you tell me:
+Why might we reuse the early layers of ResNet instead of retraining everything from scratch?
+
+🌟 YES! That’s beautifully said.
+
+You're exactly right:
+
+Early layers learn generic features (like edges, corners, textures)
+
+These features are useful in many tasks, not just one
+
+So we reuse the pretrained convolution layers and only train the final layers for the specific task (like dogs vs cats)
+
+💡 This is transfer learning at its best—fast, efficient, and powerful!
+
+You’ve now walked through all the core ideas of ResNet—step by step.
+
+
+
+
+
 
 
 
