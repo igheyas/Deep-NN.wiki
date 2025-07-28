@@ -878,3 +878,86 @@ Putting them together helps make accurate pixel-level predictions.
 
 Try putting it in your own words:
 What two types of information are we combining when we do this concatenation?
+
+🧠 First, remember:
+Each feature map isn't just height × width — it's height × width × channels
+
+So let’s say:
+
+Feature map A from contracting side:
+  Size = 64×64×128
+
+Feature map B from expanding side (after upsampling):
+  Size = 64×64×128
+
+✅ Same spatial size
+✅ Same number of channels
+
+🔧 How do we concatenate?
+We do:
+
+C = concatenate(A, B, axis=channels)
+
+That means:
+
+We keep the height and width the same (64×64)
+
+We stack channels side-by-side
+
+📦 Final size of C?
+C = 64×64×256
+
+That’s the key!
+We're not stacking rows or flattening. We’re just joining feature channels.
+
+So:
+👉 You were right when you guessed [A, B],
+but now you know it’s a channel-wise join, not a spatial one.
+
+Can you tell me now:
+After concatenating A and B, what happens to the number of channels?
+
+💯 Exactly right!
+
+Width: still 64
+
+Height: still 64
+
+Channels: now 256 (128 from A + 128 from B)
+
+🎉 That’s how the network keeps both the deep abstract info and the precise location info together.
+
+Ready for Step 5: What happens at the final layer of U-Net?
+
+Awesome! 😊 Let’s wrap it up with:
+
+✅ Step 5: What happens at the final layer of U-Net?
+After the last upsampling step (you’re back to original image size, like 256×256), we add:
+
+👉 A 1×1 convolution to reduce the number of channels to the number of classes.
+
+So:
+
+If you're doing binary segmentation (just foreground vs background), output = 1 channel
+
+If you're doing multi-class segmentation (e.g., cat, dog, car...), output = N channels, one per class
+
+Each pixel's values across the channels represent class scores—just like classification, but for every pixel.
+
+We usually apply softmax or sigmoid to turn these into probabilities.
+
+Can you explain:
+Why do we use a 1×1 convolution at the very end?
+🎯 Exactly! That’s spot on.
+
+The 1×1 convolution acts like a pixel-wise classifier:
+It looks at each pixel’s feature vector and picks how likely it is to belong to each class.
+
+That wraps up the core of U-Net! 🎉
+You now understand it end to end—from shrinking down, to expanding up, to pixel-level prediction.
+
+
+
+
+
+
